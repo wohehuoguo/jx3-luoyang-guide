@@ -164,9 +164,14 @@
 .hero-prep p,.hero-assignments p{margin:0;color:#4e6351;font-size:13px;line-height:1.8}
 .hero-assignments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:14px 0 0;padding:0;list-style:none}
 .hero-assignments b{font-size:13px;color:#3c553b}
-.hero-common{font-size:12px;color:#536953;line-height:1.85;margin:0 0 15px}
-.hero-common b{color:#3d5c47;margin-right:5px}
-.hero-common a,.hero-replay a{white-space:nowrap}
+.hero-common{margin:0 0 15px;padding:12px 16px;border:1px solid #d9caa3;border-left:4px solid #9b7331;border-radius:6px;background:#f7f1df;color:#4d4029;font-size:13px;line-height:1.7}
+.hero-common-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:3px 16px}
+.hero-common-heading h3{margin:0;font-size:16px;color:#493717}
+.hero-common-heading a{color:#64491b;font-weight:600;text-underline-offset:3px}
+.hero-common p{margin:3px 0 0}
+.hero-common .hero-common-mechanics{margin-top:8px}
+.hero-common-mechanics b{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:4px;background:#77551f;color:#fff;white-space:nowrap}
+.hero-replay a{white-space:nowrap}
 .hero-axis{scroll-margin-top:155px;padding:12px 16px;background:#f7f8f1}
 .hero-axis summary{cursor:pointer;font-weight:600;font-size:13px;color:#3d6048}
 .hero-axis ol{margin:11px 0 0;padding:0;list-style:none}
@@ -816,8 +821,12 @@ function heroEncounterHTML(b, filtered) {
   const index = b.skills.indexOf(s);
   return brief ? memberSkillHTML(b,s,index,state.role) : skillHTML(s,index,state.role);
  }).join('');
- return `${heroPrepHTML(b)}
- <p class="hero-common"><b>同普通</b> ${escapeHTML(b.common)} <a href="#${b.normalId}" data-boss="${b.normalId}">看普通讲解 ↗</a></p>
+ return `<section class="hero-common" aria-labelledby="hero-scope-title">
+ <div class="hero-common-heading"><h3 id="hero-scope-title">英雄增量攻略</h3><a href="#${b.normalId}" data-boss="${b.normalId}">查看本首领的普通攻略 →</a></div>
+ <p>本页只讲英雄新增或改打法的机制。</p>
+ <p class="hero-common-mechanics"><b>同普通</b> ${escapeHTML(b.common)}</p>
+ </section>
+ ${heroPrepHTML(b)}
  ${heroAxisHTML(b)}
  <div class="mechanics-heading" id="skill-area"><h3>${roleNames[state.role]} · 英雄变化 <small>${filtered.length}项</small></h3></div>
  <div class="${brief?'member-skills':'skills'}">${cards || '<div class="empty">这个职责没有单列的英雄变化。可切换「全团」查看。</div>'}</div>
